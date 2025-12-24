@@ -1,0 +1,107 @@
+============================================================
+📊 REPORTE DE ANÁLISIS PCAP CON IA
+============================================================
+
+📋 INFORMACIÓN DE LA CAPTURA:
+----------------------------------------
+Archivo: capture_20251223_214902.pcap
+Tamaño: 502.89 KB
+Paquetes: Interval
+Hora análisis: 2025-12-23T21:55:14.576063
+
+🚨 NIVEL DE RIESGO: 🔴 CRÍTICO
+
+============================================================
+🤖 ANÁLISIS DE GEMINI AI:
+============================================================
+
+¡Excelente! Vamos a sumergirnos en esta captura de red. Aquí tienes el informe como experto en ciberseguridad y análisis forense:
+
+---
+
+### **INFORME DE ANÁLISIS FORENSE DE RED**
+
+**Archivo:** `capture_20251223_214902.pcap`
+**Fecha de Análisis:** 2023-10-27
+
+---
+
+#### 1. RESUMEN EJECUTIVO 📝
+
+Se ha analizado una captura de red (`.pcap`) de 502.89 KB. La actividad principal se centra en el dispositivo interno `192.168.1.4`, que ha establecido conexiones significativas con dos servidores externos: uno de Amazon Technologies (AWS) y otro de Telegram Messenger. Aunque no se detectaron alertas automáticas, la falta de información detallada sobre los protocolos de estas comunicaciones externas genera incertidumbre y requiere una investigación más profunda. Es como si un empleado estuviera enviando paquetes a dos direcciones desconocidas fuera de la oficina, sin que sepamos qué contienen esos paquetes ni por qué los envía. Necesitamos más contexto para determinar si es una actividad normal o si representa un riesgo.
+
+---
+
+#### 2. HALLAZGOS TÉCNICOS 🔬
+
+**2.1. Limitaciones del Análisis:**
+*   **Información Incompleta:** El campo "Paquetes totales" está marcado como "Interval" y la sección "PROTOCOLOS DETECTADOS" está vacía. Esta es una limitación crítica, ya que impide identificar el tipo exacto de tráfico (e.g., HTTP, HTTPS, DNS, SSH, tráfico de aplicaciones específicas) y los puertos utilizados, lo cual es fundamental para determinar la naturaleza y el propósito de las comunicaciones.
+*   **Ausencia de Alertas Básicas:** No se dispararon alertas predefinidas, lo que sugiere que no hay patrones de tráfico conocidos o firmas de ataques obvias presentes en la captura. Sin embargo, esto no descarta actividades maliciosas o no autorizadas que puedan evadir la detección básica.
+
+**2.2. Actividad del Host `192.168.1.4` (Punto Central de Interés):**
+*   El host `192.168.1.4` es el más activo en la red, participando en 4 de las 5 conversaciones principales.
+*   **Comunicación Externa Principal (Sospechosa):**
+    *   `192.168.1.4 <-> 34.54.84.110`: Esta es la conversación más voluminosa (261 paquetes, 140 kB). La IP `34.54.84.110` pertenece a **Amazon Technologies Inc. (AWS)**. Sin información de protocolo, es imposible determinar si se trata de un uso legítimo de servicios en la nube (ej. almacenamiento, computación) o si podría ser una actividad maliciosa como exfiltración de datos, comando y control (C2) de malware, o minería de criptomonedas.
+    *   `192.168.1.4 <-> 149.154.175.54`: Otra conexión externa (41 paquetes, 10 kB). La IP `149.154.175.54` está asociada con **Telegram Messenger LLP**. Esto indica el uso de la aplicación de mensajería Telegram. Dependiendo de la política de uso aceptable de la organización, esto podría ser una violación de la política o una comunicación no autorizada.
+*   **Comunicación Interna y de Infraestructura:**
+    *   `192.168.1.1 <-> 192.168.1.4`: Comunicación estándar con el router/gateway (129 paquetes, 12 kB). Esto es normal.
+    *   `192.168.1.4 <-> 192.168.122.254`: Tráfico de bajo volumen (11 paquetes, 814 bytes). La dirección `192.168.122.254` es comúnmente utilizada como la dirección IP del bridge por defecto de `libvirt`/`KVM` en entornos Linux para máquinas virtuales. Esto sugiere que `192.168.1.4` podría ser un host que ejecuta máquinas virtuales o un dispositivo que interactúa con un entorno virtualizado.
+
+**2.3. Otros Hallazgos:**
+*   `192.168.1.2 <-> 224.0.0.22`: Tráfico de multicast (16 paquetes, 864 bytes). `224.0.0.22` es una dirección utilizada por IGMP (Internet Group Management Protocol) para la gestión de grupos de multicast. Esto es generalmente normal en redes para descubrimiento de servicios o transmisión de contenido.
+
+---
+
+#### 3. RECOMENDACIONES 🛠️
+
+Para abordar las incertidumbres y los posibles riesgos, se recomiendan las siguientes acciones:
+
+1.  **Análisis Profundo del PCAP:**
+    *   **Identificar Protocolos y Puertos:** Re-analizar la captura de red utilizando herramientas más avanzadas (ej. Wireshark, tshark) para extraer los protocolos y puertos específicos utilizados en las comunicaciones de `192.168.1.4` con `34.54.84.110` (AWS) y `149.154.175.54` (Telegram). 🕵️‍♀️
+    *   **Análisis de Contenido (si aplica):** Si el tráfico no está cifrado o si se pueden descifrar las sesiones (ej. con claves SSL/TLS), examinar el contenido de los paquetes para entender qué datos se están transmitiendo.
+    *   **Análisis de Patrones de Tráfico:** Observar la frecuencia, el volumen y la direccionalidad del tráfico para identificar patrones inusuales (ej. grandes volúmenes de datos salientes, comunicación en horarios inusuales).
+
+2.  **Investigación del Host `192.168.1.4`:**
+    *   **Identificación del Dispositivo/Usuario:** Determinar qué dispositivo es `192.168.1.4` (ej. estación de trabajo, servidor, VM) y quién es su usuario o responsable. 👤
+    *   **Inspección del Host:** Realizar una inspección forense del host `192.168.1.4` para buscar procesos sospechosos, software no autorizado, signos de compromiso (malware, backdoors), y logs de actividad.
+    *   **Propósito de la Virtualización:** Confirmar si `192.168.1.4` es un host de virtualización y, de ser así, entender el propósito de las VMs y su interacción con la red.
+
+3.  **Evaluación de la Comunicación Externa:**
+    *   **Conexión AWS (`/home/kali/antigrav/analizador_pcap_ia/output/captures/capture_20251223_214902.pcap`):**
+        *   Verificar si esta conexión a AWS está autorizada y documentada.
+        *   Confirmar el propósito específico de esta comunicación (ej. acceso a S3, EC2, Lambda, etc.).
+        *   Asegurarse de que cumple con las políticas de seguridad y gobernanza de datos.
+    *   **Conexión Telegram (`149.154.175.54`):**
+        *   Verificar si el uso de Telegram está permitido por la política de uso aceptable de la organización.
+        *   Si no está permitido, implementar controles para bloquear esta aplicación y educar a los usuarios.
+
+4.  **Mejoras en la Monitorización y Seguridad de la Red:**
+    *   **Monitorización de Aplicaciones:** Implementar soluciones de Deep Packet Inspection (DPI) o firewalls de próxima generación (NGFW) que puedan identificar aplicaciones y protocolos incluso dentro del tráfico cifrado (mediante SNI, análisis de certificados, etc.). 🛡️
+    *   **Políticas de Uso:** Revisar y reforzar las políticas de uso aceptable para aplicaciones de mensajería y servicios en la nube.
+    *   **Logs Detallados:** Asegurar que los sistemas de registro de red capturen información completa, incluyendo protocolos y puertos, para futuras investigaciones.
+
+---
+
+#### 4. NIVEL DE RIESGO ⚠️
+
+**Nivel de Riesgo: Medio**
+
+**Justificación:**
+El riesgo se clasifica como "Medio" debido a la presencia de comunicaciones externas significativas desde un host interno (`192.168.1.4`) hacia servicios de la nube (AWS) y una aplicación de mensajería (Telegram), **sin tener visibilidad sobre el propósito o el contenido de dicho tráfico (debido a la falta de información de protocolos)**.
+
+*   **Factores que elevan el riesgo:**
+    *   **Incógnita de la comunicación AWS:** El volumen de tráfico a AWS podría ser legítimo, pero también podría ocultar exfiltración de datos, actividad de C2 de malware o un uso no autorizado de recursos. La falta de contexto lo convierte en un punto ciego crítico.
+    *   **Uso de Telegram:** Si no está autorizado, representa una violación de política y un riesgo de fuga de información o comunicación no supervisada.
+    *   **Host central `192.168.1.4`:** Su alta actinas lo convierte en un punto de interés principal para una posible amenaza.
+*   **Factores que mitigan el riesgo (por ahora):**
+    *   No se han disparado alertas de seguridad básicas.
+    *   Las IPs externas no están directamente correlacionadas con fuentes de amenazas conocidas sin más contexto (AWS y Telegram son servicios legítimos).
+
+Se requiere una investigación inmediata para reducir este nivel de riesgo y confirmar la naturaleza de la actividad.
+============================================================
+📁 METADATOS DEL ANÁLISIS:
+============================================================
+Generado: 2025-12-23 21:55:14
+Modelo: Gemini 3.0 Flash
+Palabras: 1143
+vidad y participación en las comunicaciones exter

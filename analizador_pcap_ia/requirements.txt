@@ -1,0 +1,11 @@
+google-generativeai>=0.3.0
+pyshark>=0.6
+scapy>=2.5.0
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.12
+plotly>=5.14
+networkx>=3.1
+rich>=13.5
+python-dotenv>=1.0
+typing-extensions>=4.5

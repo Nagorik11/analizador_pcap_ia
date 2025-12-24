@@ -1,0 +1,31 @@
+# Dockerfile para desarrollo
+FROM python:3.11-slim
+
+# Instalar herramientas de desarrollo
+RUN apt-get update && apt-get install -y \
+    tshark \
+    tcpdump \
+    wireshark-common \
+    vim \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copiar requirements
+COPY requirements.txt requirements-dev.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt
+
+# Copiar código
+COPY . .
+
+# Variables para desarrollo
+ENV PYTHONPATH=/app
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Montar volumen para desarrollo en caliente
+VOLUME ["/app", "/data"]
+
+CMD ["python", "main.py", "/data/input", "--format", "all"]

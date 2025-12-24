@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  pcap-analyzer:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: pcap-analyzer:latest
+    container_name: pcap_analyzer
+    volumes:
+      - ../data/input:/home/analyzer/data/input:ro
+      - ../data/output:/home/analyzer/data/output
+      - ../.env:/home/analyzer/app/.env
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - MAX_PACKETS=5000
+    command: /home/analyzer/data/input --format html --visualize
+
+  # Servicio para API REST (opcional)
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: pcap_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../data/input:/home/analyzer/data/input:ro
+      - ../data/output:/home/analyzer/data/output
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+
+  # Servicio para interfaz web (opcional)
+  web-ui:
+    image: nginx:alpine
+    container_name: pcap_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ../data/output/reports:/usr/share/nginx/html/reports:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - pcap-analyzer

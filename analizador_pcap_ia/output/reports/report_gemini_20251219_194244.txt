@@ -1,0 +1,36 @@
+============================================================
+📊 REPORTE DE ANÁLISIS PCAP CON IA
+============================================================
+
+📋 INFORMACIÓN DE LA CAPTURA:
+----------------------------------------
+Archivo: capture_20251219_193135.pcap
+Tamaño: 29.73 KB
+Paquetes: Interval
+Hora análisis: 2025-12-19T19:42:44.836547
+
+🚨 NIVEL DE RIESGO: 🟢 BAJO
+
+============================================================
+🤖 ANÁLISIS DE GEMINI AI:
+============================================================
+
+¡Excelente! Aquí tienes el análisis forense de la captura de red proporcionada:
+
+---
+
+### 🕵️‍♂️ Informe de Análisis Forense de PCAP 🕵️‍♀️
+
+**Archivo Analizado:** `capture_20251219_193135.pcap`
+
+---
+
+#### 1. RESUMEN EJECUTIVO 📝
+
+La captura de red analizada es de tamaño muy reducido (29.73 KB) y abarca un corto período de tiempo. El hallazgo más significativo es que **todo el tráfico registrado es exclusivamente interno** al propio equipo (comunicación de loopback,
+============================================================
+📁 METADATOS DEL ANÁLISIS:
+============================================================
+Generado: 2025-12-19 19:42:44
+Modelo: Gemini 3.0 Flash
+Palabras: 69

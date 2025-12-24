@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  pcap-analyzer:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: pcap-analyzer:${VERSION:-latest}
+    container_name: pcap_analyzer_prod
+    restart: unless-stopped
+    volumes:
+      - pcap_input:/home/analyzer/data/input:ro
+      - pcap_output:/home/analyzer/data/output
+      - ./secrets/.env:/home/analyzer/app/.env:ro
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - LOG_LEVEL=INFO
+      - MAX_PACKETS=10000
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - pcap_network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Monitorización (opcional)
+  monitor:
+    image: grafana/grafana:latest
+    container_name: pcap_monitor
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    networks:
+      - pcap_network
+
+volumes:
+  pcap_input:
+    driver: local
+    driver_opts:
+      type: none
+      device: ${HOST_DATA_DIR}/input
+      o: bind
+  pcap_output:
+    driver: local
+    driver_opts:
+      type: none
+      device: ${HOST_DATA_DIR}/output
+      o: bind
+  grafana_data:
+
+networks:
+  pcap_network:
+    driver: bridge
